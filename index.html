@@ -55,43 +55,9 @@ a.card:active{transform:scale(.99)}
 .card:hover .pin,.pin.on{opacity:1}.pin.on{color:#F59E0B}
 @media (hover:none){.pin{opacity:1}}
 .empty{color:var(--muted);text-align:center;padding:40px 10px}
-/* Chế độ sửa */
-.ebar{position:sticky;top:0;z-index:20;background:var(--warn-soft);color:var(--warn);border-radius:14px;padding:11px 14px;margin-bottom:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;box-shadow:var(--shadow)}
-.ebar .sp{flex:1;min-width:180px}
-.card.ed{cursor:grab;padding-bottom:44px}
-.card.ed.hid{opacity:.5;border-style:dashed}
-.card.ed.drag{opacity:.4}
-.card.ed.over{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-soft)}
-.etools{position:absolute;left:10px;right:10px;bottom:8px;display:flex;gap:4px;justify-content:flex-end}
-.etools button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 8px;font-size:13px;cursor:pointer;color:var(--text)}
-.etools button:hover{border-color:var(--pri)}
-.addc{border:2px dashed var(--line2);background:transparent;box-shadow:none;justify-content:center;color:var(--pri);font-weight:600;cursor:pointer;min-height:76px}
-.addc:hover{border-color:var(--pri)}
-.gh input{font-size:14px;font-weight:700;padding:6px 10px;border-radius:9px;border:1px solid var(--line2);background:var(--card);min-width:0;flex:0 1 260px}
-.hidtag{font-size:11px;font-weight:700;background:var(--line);color:var(--muted);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
-/* Modal */
-.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
-.modal.hidden{display:none}
-.sheet{background:var(--card);border-radius:18px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:20px}
-.sheet h3{margin:0 0 14px;font-size:18px}
-.f{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:12px 0 5px}
-.inp{width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg)}
-.inp:focus{outline:2px solid var(--pri);outline-offset:-1px;background:var(--card)}
-.hint{font-size:12.5px;color:var(--muted);margin-top:4px}
-.emo{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;margin-top:8px}
-.emo button{border:1px solid transparent;background:var(--bg);border-radius:9px;font-size:20px;padding:5px 0;cursor:pointer}
-.emo button.on{border-color:var(--pri);background:var(--pri-soft)}
-.icrow{display:flex;gap:10px;align-items:center}
-.icrow .ic{width:52px;height:52px}
-.check{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;cursor:pointer}
-.check input{width:18px;height:18px;accent-color:var(--pri);margin:0}
-.acts{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
-ol.steps{padding-left:20px;margin:8px 0}ol.steps li{margin-bottom:8px}
-textarea.code{width:100%;height:140px;font:12px/1.4 ui-monospace,Consolas,monospace;border:1px solid var(--line2);border-radius:10px;background:var(--bg);padding:10px;resize:vertical}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:#0F172A;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;z-index:60}
 #toast.show{opacity:1;transform:translateX(-50%)}
 footer{text-align:center;color:var(--muted);font-size:12.5px;margin-top:30px}
-footer button{background:none;border:0;color:var(--pri);cursor:pointer;font-size:12.5px;padding:0}
 @media (max-width:600px){.wrap{padding:18px 14px 50px}h1{font-size:23px}.grid{grid-template-columns:1fr 1fr;gap:10px}.card{flex-direction:column;align-items:flex-start;gap:10px;padding:13px}.card.ed{padding-bottom:46px}.search kbd{display:none}}
 @media (max-width:360px){.grid{grid-template-columns:1fr}}
 </style>
@@ -101,11 +67,9 @@ footer button{background:none;border:0;color:var(--pri);cursor:pointer;font-size
   <header>
     <div class="t"><h1 id="title">Trang chủ</h1><div class="sub" id="subtitle"></div></div>
     <div class="tools">
-      <button class="btn" id="editBtn">✎ Sửa</button>
       <button class="btn icon" id="themeBtn" title="Sáng / tối"></button>
     </div>
   </header>
-  <div id="ebar"></div>
   <div class="search" id="searchBox">
     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
     <input id="q" type="search" placeholder="Tìm công cụ…" autocomplete="off">
@@ -114,7 +78,6 @@ footer button{background:none;border:0;color:var(--pri);cursor:pointer;font-size
   <div id="main"></div>
   <footer id="foot"></footer>
 </div>
-<div class="modal hidden" id="modal"></div>
 <div id="toast"></div>
 
 <script>
@@ -133,12 +96,10 @@ var DEFAULT = {
     ]}
   ]
 };
-var EMOJI = '💸 📄 📝 🧾 📊 📈 📉 🗂️ 📁 🎬 🎞️ 🎵 🖼️ 📷 🎨 🧮 🔢 📅 ⏰ ✅ 📌 🔗 🌐 ☁️ 💾 🛠️ ⚙️ 🔧 🤖 🧠 💡 📚 🎓 🏠 🛒 🍜 ✈️ 🎮 ❤️ ⭐ 🔒 📮 💬 📱 💻 🧰'.split(' ');
 
 var $ = function(id){ return document.getElementById(id); };
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
 function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); if(v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); }catch(e){ return null; } }
-function clone(o){ return JSON.parse(JSON.stringify(o)); }
 var toastT; function toast(m){ var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function(){ t.classList.remove('show'); }, 2400); }
 
 /* ---------- Giao diện sáng / tối ---------- */
@@ -147,24 +108,16 @@ setTheme(ls('hub_theme') || (window.matchMedia && matchMedia('(prefers-color-sch
 $('themeBtn').onclick = function(){ var n = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'; setTheme(n); ls('hub_theme', n); };
 
 /* ---------- Dữ liệu ---------- */
-var BASE = null, CFG = null, EDIT = false, FROM_FILE = true;
+var CFG = null, FROM_FILE = true;
 function normalize(c){
   c = c && typeof c === 'object' ? c : {};
   var out = {title: String(c.title || 'Trang chủ'), subtitle: String(c.subtitle || ''), groups: []};
   (Array.isArray(c.groups) ? c.groups : []).forEach(function(g){
-    out.groups.push({name: String(g.name || 'Nhóm'), items: (Array.isArray(g.items) ? g.items : []).filter(function(i){ return i && i.url; }).map(function(i){
-      var o = {name: String(i.name || i.url), url: String(i.url), icon: String(i.icon || ''), desc: String(i.desc || '')};
-      if(i.hidden) o.hidden = true; return o;
+    out.groups.push({name: String(g.name || ''), items: (Array.isArray(g.items) ? g.items : []).filter(function(i){ return i && i.url && !i.hidden; }).map(function(i){
+      return {name: String(i.name || i.url), url: String(i.url), icon: String(i.icon || ''), desc: String(i.desc || '')};
     })});
   });
   return out;
-}
-function fixUrl(u){
-  u = (u || '').trim(); if(!u) return '';
-  if(/^(https?:|mailto:|tel:|\/|\.|#)/i.test(u)) return u;
-  if(/^[\w-]+$/.test(u)) return '/' + u + '/';               // chỉ gõ tên repo → /ten-repo/
-  if(/\./.test(u)) return 'https://' + u;                     // gõ tên miền → thêm https://
-  return u;
 }
 function isExt(u){ try{ return new URL(u, location.href).origin !== location.origin; }catch(e){ return false; } }
 function hostOf(u){ try{ var x = new URL(u, location.href); return x.origin === location.origin ? x.pathname : x.hostname.replace(/^www\./, ''); }catch(e){ return u; } }
@@ -189,206 +142,56 @@ function togglePin(url){ var p = pins(), i = p.indexOf(url); if(i >= 0) p.splice
 function addRecent(url){ var r = getList('hub_recent').filter(function(u){ return u !== url; }); r.unshift(url); ls('hub_recent', JSON.stringify(r.slice(0, 8))); }
 function allItems(){ var a = []; CFG.groups.forEach(function(g){ g.items.forEach(function(i){ a.push(i); }); }); return a; }
 function findItem(url){ var a = allItems(); for(var i = 0; i < a.length; i++) if(a[i].url === url) return a[i]; return null; }
+function noAcc(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'); }
 
 /* ---------- Hiển thị ---------- */
+function linkAttrs(it){ return 'href="' + esc(it.url) + '"' + (isExt(it.url) ? ' target="_blank" rel="noopener"' : '') + ' data-url="' + esc(it.url) + '"'; }
 function cardHtml(it){
   var ext = isExt(it.url), pinned = pins().indexOf(it.url) >= 0;
-  return '<a class="card" href="' + esc(it.url) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' data-url="' + esc(it.url) + '">' + iconHtml(it) +
+  return '<a class="card" ' + linkAttrs(it) + '>' + iconHtml(it) +
     '<div class="tx"><div class="nm">' + esc(it.name) + '</div><div class="ds">' + esc(it.desc || '') + '</div>' +
     '<div class="ext">' + esc(hostOf(it.url)) + (ext ? ' ↗' : '') + '</div></div>' +
     '<button class="pin' + (pinned ? ' on' : '') + '" data-pin="' + esc(it.url) + '" title="' + (pinned ? 'Bỏ ghim' : 'Ghim lên đầu') + '">★</button></a>';
 }
+function section(title, items){ return '<section class="grp">' + (title ? '<div class="gh"><h2>' + esc(title) + '</h2><span class="ln"></span></div>' : '') + '<div class="grid">' + items.map(cardHtml).join('') + '</div></section>'; }
 function render(){
-  $('title').textContent = CFG.title; $('subtitle').textContent = CFG.subtitle;
-  document.title = CFG.title;
-  $('editBtn').textContent = EDIT ? '✓ Xong' : '✎ Sửa';
-  $('searchBox').style.display = EDIT ? 'none' : '';
-  renderBar();
-  var h = '';
-  if(EDIT){
-    h += '<div class="grp-edit"><label class="f" style="margin-top:0">Tiêu đề trang</label><div class="icrow"><input class="inp" data-cfg="title" value="' + esc(CFG.title) + '"><input class="inp" data-cfg="subtitle" value="' + esc(CFG.subtitle) + '" placeholder="Dòng mô tả"></div></div><div style="height:22px"></div>';
-    CFG.groups.forEach(function(g, gi){
-      h += '<section class="grp"><div class="gh"><input value="' + esc(g.name) + '" data-gname="' + gi + '"><span class="ln"></span>' +
-        '<button class="btn sm" data-gmove="' + gi + ',-1" title="Lên">↑</button><button class="btn sm" data-gmove="' + gi + ',1" title="Xuống">↓</button>' +
-        '<button class="btn sm danger" data-gdel="' + gi + '" title="Xoá nhóm">✕</button></div><div class="grid" data-g="' + gi + '">';
-      g.items.forEach(function(it, ii){
-        h += '<div class="card ed' + (it.hidden ? ' hid' : '') + '" draggable="true" data-g="' + gi + '" data-i="' + ii + '">' + iconHtml(it) +
-          '<div class="tx"><div class="nm">' + esc(it.name) + (it.hidden ? '<span class="hidtag">ĐANG ẨN</span>' : '') + '</div><div class="ds">' + esc(it.desc || hostOf(it.url)) + '</div></div>' +
-          '<div class="etools"><button data-mv="-1" title="Lên trước">◀</button><button data-mv="1" title="Ra sau">▶</button>' +
-          '<button data-hide title="' + (it.hidden ? 'Hiện lại' : 'Ẩn') + '">' + (it.hidden ? '👁' : '🙈') + '</button><button data-del title="Xoá">🗑</button></div></div>';
-      });
-      h += '<button class="card addc" data-add="' + gi + '">＋ Thêm link</button></div></section>';
-    });
-    h += '<button class="btn" id="addGroup">＋ Thêm nhóm</button>';
+  $('title').textContent = CFG.title; $('subtitle').textContent = CFG.subtitle; document.title = CFG.title;
+  var h = '', q = $('q').value.trim().toLowerCase(), all = allItems();
+  if(q){
+    var qn = noAcc(q);
+    var res = all.filter(function(i){ return noAcc((i.name + ' ' + i.desc + ' ' + i.url).toLowerCase()).indexOf(qn) >= 0; });
+    h = res.length ? section('Kết quả', res) : '<div class="empty">Không tìm thấy "' + esc(q) + '"</div>';
   } else {
-    var q = $('q').value.trim().toLowerCase();
-    var vis = allItems().filter(function(i){ return !i.hidden; });
-    if(q){
-      var qn = noAcc(q);
-      var res = vis.filter(function(i){ return noAcc((i.name + ' ' + i.desc + ' ' + i.url).toLowerCase()).indexOf(qn) >= 0; });
-      h += res.length ? '<section class="grp"><div class="gh"><h2>Kết quả</h2><span class="ln"></span></div><div class="grid">' + res.map(cardHtml).join('') + '</div></section>'
-                      : '<div class="empty">Không tìm thấy "' + esc(q) + '"</div>';
-    } else {
-      var rec = getList('hub_recent').map(findItem).filter(function(i){ return i && !i.hidden; }).slice(0, 6);
-      if(rec.length) h += '<div class="recent"><span class="lb">Mở gần đây:</span>' + rec.map(function(i){
-        return '<a class="rc" href="' + esc(i.url) + '"' + (isExt(i.url) ? ' target="_blank" rel="noopener"' : '') + ' data-url="' + esc(i.url) + '">' + iconHtml(i) + esc(i.name) + '</a>'; }).join('') + '</div>';
-      var pinned = pins().map(findItem).filter(function(i){ return i && !i.hidden; });
-      if(pinned.length) h += '<section class="grp"><div class="gh"><h2>★ Đã ghim</h2><span class="ln"></span></div><div class="grid">' + pinned.map(cardHtml).join('') + '</div></section>';
-      CFG.groups.forEach(function(g){
-        var items = g.items.filter(function(i){ return !i.hidden; });
-        if(items.length) h += '<section class="grp"><div class="gh"><h2>' + esc(g.name) + '</h2><span class="ln"></span></div><div class="grid">' + items.map(cardHtml).join('') + '</div></section>';
-      });
-      if(!vis.length) h += '<div class="empty">Chưa có link nào. Bấm "✎ Sửa" để thêm.</div>';
-    }
+    var rec = getList('hub_recent').map(findItem).filter(Boolean).slice(0, 6);
+    if(rec.length) h += '<div class="recent"><span class="lb">Mở gần đây:</span>' + rec.map(function(i){ return '<a class="rc" ' + linkAttrs(i) + '>' + iconHtml(i) + esc(i.name) + '</a>'; }).join('') + '</div>';
+    var pinned = pins().map(findItem).filter(Boolean);
+    if(pinned.length) h += section('★ Đã ghim', pinned);
+    CFG.groups.forEach(function(g){ if(g.items.length) h += section(g.name, g.items); });
+    if(!all.length) h += '<div class="empty">Chưa có link nào.</div>';
   }
   $('main').innerHTML = h;
-  $('foot').innerHTML = FROM_FILE ? '' : 'Đang dùng danh sách mẫu vì chưa đọc được <b>links.json</b>.';
+  $('foot').innerHTML = FROM_FILE ? '' : 'Đang dùng danh sách mẫu vì chưa đọc được links.json.';
 }
-function noAcc(s){ return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd'); }
-function dirty(){ return JSON.stringify(CFG) !== JSON.stringify(BASE); }
-function renderBar(){
-  var b = $('ebar');
-  if(EDIT) b.innerHTML = '<div class="ebar"><span class="sp">✎ <b>Đang sửa.</b> Thay đổi mới chỉ lưu trên máy này. Bấm <b>Lưu lên GitHub</b> để mọi máy cùng thấy.</span>' +
-    (dirty() ? '<button class="btn sm" id="revertBtn">Huỷ thay đổi</button>' : '') + '<button class="btn sm pri" id="publishBtn">Lưu lên GitHub</button></div>';
-  else if(dirty()) b.innerHTML = '<div class="ebar"><span class="sp">Đang hiển thị bản sửa <b>chưa lưu lên GitHub</b> (chỉ máy này thấy).</span><button class="btn sm" id="revertBtn">Bỏ bản sửa</button><button class="btn sm pri" id="publishBtn">Lưu lên GitHub</button></div>';
-  else b.innerHTML = '';
-}
-function changed(){ ls('hub_draft', dirty() ? JSON.stringify(CFG) : null); render(); }
 
-/* ---------- Sự kiện chế độ xem ---------- */
+/* ---------- Sự kiện ---------- */
 $('q').addEventListener('input', render);
 $('q').addEventListener('keydown', function(e){
   if(e.key === 'Enter'){ var a = document.querySelector('#main a.card'); if(a) a.click(); }
   if(e.key === 'Escape'){ this.value = ''; render(); }
 });
-document.addEventListener('keydown', function(e){ if(e.key === '/' && !EDIT && document.activeElement.tagName !== 'INPUT' && $('modal').classList.contains('hidden')){ e.preventDefault(); $('q').focus(); } });
+document.addEventListener('keydown', function(e){ if(e.key === '/' && document.activeElement.tagName !== 'INPUT'){ e.preventDefault(); $('q').focus(); } });
 $('main').addEventListener('click', function(e){
   var pin = e.target.closest('[data-pin]');
   if(pin){ e.preventDefault(); e.stopPropagation(); togglePin(pin.getAttribute('data-pin')); return; }
   var a = e.target.closest('a[data-url]'); if(a) addRecent(a.getAttribute('data-url'));
-  if(!EDIT) return;
-  /* chế độ sửa */
-  var t = e.target, card = t.closest('.card.ed');
-  if(t.closest('[data-add]')) return openItem(+t.closest('[data-add]').getAttribute('data-add'), -1);
-  if(t.id === 'addGroup'){ CFG.groups.push({name:'Nhóm mới', items:[]}); return changed(); }
-  var gm = t.closest('[data-gmove]');
-  if(gm){ var p = gm.getAttribute('data-gmove').split(','), gi = +p[0], to = gi + (+p[1]); if(to >= 0 && to < CFG.groups.length){ CFG.groups.splice(to, 0, CFG.groups.splice(gi, 1)[0]); changed(); } return; }
-  var gd = t.closest('[data-gdel]');
-  if(gd){ var g = CFG.groups[+gd.getAttribute('data-gdel')]; if(!g.items.length || confirm('Xoá nhóm "' + g.name + '" cùng ' + g.items.length + ' link bên trong?')){ CFG.groups.splice(+gd.getAttribute('data-gdel'), 1); changed(); } return; }
-  if(!card) return;
-  var G = +card.getAttribute('data-g'), I = +card.getAttribute('data-i'), items = CFG.groups[G].items, it = items[I];
-  if(t.closest('[data-mv]')){ var j = I + (+t.closest('[data-mv]').getAttribute('data-mv')); if(j >= 0 && j < items.length){ items.splice(j, 0, items.splice(I, 1)[0]); changed(); } return; }
-  if(t.closest('[data-hide]')){ if(it.hidden) delete it.hidden; else it.hidden = true; return changed(); }
-  if(t.closest('[data-del]')){ if(confirm('Xoá "' + it.name + '"?')){ items.splice(I, 1); changed(); } return; }
-  openItem(G, I);
 });
-$('main').addEventListener('change', function(e){
-  var t = e.target;
-  if(t.hasAttribute('data-gname')){ CFG.groups[+t.getAttribute('data-gname')].name = t.value.trim() || 'Nhóm'; changed(); }
-  if(t.hasAttribute('data-cfg')){ CFG[t.getAttribute('data-cfg')] = t.value.trim(); changed(); }
-});
-/* Kéo thả sắp xếp (máy tính) */
-var drag = null;
-$('main').addEventListener('dragstart', function(e){ var c = e.target.closest && e.target.closest('.card.ed'); if(!c) return; drag = {g:+c.getAttribute('data-g'), i:+c.getAttribute('data-i')}; c.classList.add('drag'); try{ e.dataTransfer.setData('text/plain', ''); }catch(x){} });
-$('main').addEventListener('dragover', function(e){ if(!drag) return; var grid = e.target.closest('.grid'); if(!grid) return; e.preventDefault(); document.querySelectorAll('.over').forEach(function(x){ x.classList.remove('over'); }); var c = e.target.closest('.card.ed'); if(c) c.classList.add('over'); });
-$('main').addEventListener('drop', function(e){
-  if(!drag) return; var grid = e.target.closest('.grid'); if(!grid) return; e.preventDefault();
-  var tg = +grid.getAttribute('data-g'), c = e.target.closest('.card.ed');
-  var target = c ? CFG.groups[tg].items[+c.getAttribute('data-i')] : null;
-  var item = CFG.groups[drag.g].items.splice(drag.i, 1)[0];
-  var list = CFG.groups[tg].items, ti = target && target !== item ? list.indexOf(target) : list.length;
-  if(target && target !== item && tg === drag.g && drag.i <= ti) ti++;   // kéo ra sau: đặt sau thẻ đích
-  list.splice(ti, 0, item);
-  drag = null; changed();
-});
-$('main').addEventListener('dragend', function(){ drag = null; document.querySelectorAll('.drag,.over').forEach(function(x){ x.classList.remove('drag'); x.classList.remove('over'); }); });
-
-$('editBtn').onclick = function(){ EDIT = !EDIT; $('q').value = ''; render(); };
-$('ebar').addEventListener('click', function(e){
-  if(e.target.id === 'revertBtn'){ if(confirm('Bỏ tất cả thay đổi chưa lưu lên GitHub?')){ CFG = clone(BASE); changed(); } }
-  if(e.target.id === 'publishBtn') openPublish();
-});
-
-/* ---------- Modal sửa 1 link ---------- */
-function closeModal(){ $('modal').classList.add('hidden'); $('modal').innerHTML = ''; }
-$('modal').addEventListener('click', function(e){ if(e.target.id === 'modal') closeModal(); });
-document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !$('modal').classList.contains('hidden')) closeModal(); });
-function openItem(G, I){
-  var it = I >= 0 ? clone(CFG.groups[G].items[I]) : {name:'', url:'', icon:'', desc:''};
-  var m = $('modal');
-  m.innerHTML = '<div class="sheet"><h3>' + (I >= 0 ? 'Sửa link' : 'Thêm link') + '</h3>' +
-    '<label class="f" style="margin-top:0">Đường dẫn</label><input class="inp" id="mUrl" value="' + esc(it.url) + '" placeholder="back2me   hoặc   https://drive.google.com" autocomplete="off" spellcheck="false">' +
-    '<div class="hint">Trang trên GitHub của bạn: chỉ cần gõ <b>tên repo</b> (VD: back2me). Link ngoài: dán đầy đủ.</div>' +
-    '<label class="f">Tên hiển thị</label><input class="inp" id="mName" value="' + esc(it.name) + '" placeholder="VD: Chia tiền">' +
-    '<label class="f">Mô tả ngắn (tuỳ chọn)</label><input class="inp" id="mDesc" value="' + esc(it.desc) + '">' +
-    '<label class="f">Biểu tượng</label><div class="icrow"><span id="mPrev"></span><input class="inp" id="mIcon" value="' + esc(it.icon === 'auto' ? '' : it.icon) + '" placeholder="Chọn bên dưới, gõ emoji, hoặc dán link ảnh"></div>' +
-    '<label class="check"><input type="checkbox" id="mAuto"' + (it.icon === 'auto' ? ' checked' : '') + '> Tự lấy biểu tượng của trang (chỉ với link ngoài)</label>' +
-    '<div class="emo" id="mEmo">' + EMOJI.map(function(e){ return '<button type="button" data-e="' + e + '"' + (it.icon === e ? ' class="on"' : '') + '>' + e + '</button>'; }).join('') + '</div>' +
-    '<label class="f">Nhóm</label><select class="inp" id="mGroup">' + CFG.groups.map(function(g, i){ return '<option value="' + i + '"' + (i === G ? ' selected' : '') + '>' + esc(g.name) + '</option>'; }).join('') + '</select>' +
-    '<label class="check"><input type="checkbox" id="mHide"' + (it.hidden ? ' checked' : '') + '> Ẩn link này (vẫn giữ trong danh sách)</label>' +
-    '<div class="acts"><button class="btn" id="mCancel">Huỷ</button><button class="btn pri" id="mSave">' + (I >= 0 ? 'Lưu' : 'Thêm') + '</button></div></div>';
-  m.classList.remove('hidden');
-  function cur(){ return {name:$('mName').value.trim() || $('mUrl').value.trim(), url:fixUrl($('mUrl').value), icon:$('mAuto').checked ? 'auto' : $('mIcon').value.trim(), desc:$('mDesc').value.trim()}; }
-  function prev(){ $('mPrev').innerHTML = iconHtml(cur()); }
-  ['mUrl','mName','mIcon'].forEach(function(id){ $(id).addEventListener('input', prev); });
-  $('mAuto').onchange = prev;
-  $('mUrl').addEventListener('change', function(){
-    var u = fixUrl(this.value); this.value = u;
-    if(!$('mName').value.trim()){ var h = hostOf(u).replace(/^\/|\/$/g, ''); $('mName').value = h; }
-    if(isExt(u) && !$('mIcon').value) $('mAuto').checked = true;
-    prev();
-  });
-  $('mEmo').onclick = function(e){ var b = e.target.closest('[data-e]'); if(!b) return; $('mIcon').value = b.getAttribute('data-e'); $('mAuto').checked = false; this.querySelectorAll('.on').forEach(function(x){ x.classList.remove('on'); }); b.classList.add('on'); prev(); };
-  $('mCancel').onclick = closeModal;
-  $('mSave').onclick = function(){
-    var n = cur(); if(!n.url){ toast('Hãy nhập đường dẫn'); $('mUrl').focus(); return; }
-    if($('mHide').checked) n.hidden = true;
-    var tg = +$('mGroup').value;
-    if(I >= 0) CFG.groups[G].items.splice(I, 1);
-    if(I >= 0 && tg === G) CFG.groups[tg].items.splice(I, 0, n); else CFG.groups[tg].items.push(n);
-    closeModal(); changed(); toast(I >= 0 ? 'Đã sửa' : 'Đã thêm');
-  };
-  prev(); setTimeout(function(){ (I >= 0 ? $('mName') : $('mUrl')).focus(); }, 30);
-}
-
-/* ---------- Lưu lên GitHub ---------- */
-function editUrl(){
-  var h = location.hostname;
-  if(!/\.github\.io$/i.test(h)) return '';
-  return 'https://github.com/' + h.split('.')[0] + '/' + h + '/edit/main/links.json';
-}
-function openPublish(){
-  var json = JSON.stringify(CFG, null, 2), url = editUrl();
-  $('modal').innerHTML = '<div class="sheet"><h3>Lưu lên GitHub</h3>' +
-    '<ol class="steps"><li>Bấm <b>Copy nội dung</b>.</li>' +
-    '<li>' + (url ? 'Bấm <b>Mở file trên GitHub</b> (đăng nhập nếu được hỏi).' : 'Mở repo <b>tên-bạn.github.io</b> trên GitHub, bấm vào file <b>links.json</b> rồi bấm biểu tượng ✎.') + '</li>' +
-    '<li>Bấm vào khung nội dung, nhấn <b>Ctrl + A</b> rồi <b>Ctrl + V</b> để thay toàn bộ.</li>' +
-    '<li>Bấm <b>Commit changes…</b> → <b>Commit changes</b>. Khoảng 1 phút sau, mọi máy sẽ thấy danh sách mới.</li></ol>' +
-    '<textarea class="code" readonly id="pubJson">' + esc(json) + '</textarea>' +
-    '<div class="hint">Nếu GitHub báo không tìm thấy file, nhánh của repo có thể tên là <b>master</b>: sửa chữ "main" thành "master" trên thanh địa chỉ.</div>' +
-    '<div class="acts"><button class="btn" id="pDl">Tải file links.json</button><button class="btn" id="pCopy">Copy nội dung</button>' +
-    (url ? '<a class="btn pri" href="' + url + '" target="_blank" rel="noopener">Mở file trên GitHub ↗</a>' : '') + '<button class="btn" id="pClose">Đóng</button></div></div>';
-  $('modal').classList.remove('hidden');
-  $('pClose').onclick = closeModal;
-  $('pCopy').onclick = function(){
-    var ta = $('pubJson');
-    (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(json) : Promise.reject()).catch(function(){ ta.select(); document.execCommand('copy'); }).then(function(){ toast('Đã copy, giờ dán vào GitHub'); });
-  };
-  $('pDl').onclick = function(){ var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([json], {type:'application/json'})); a.download = 'links.json'; a.click(); };
-}
 
 /* ---------- Khởi động ---------- */
-function start(base, fromFile){
-  BASE = normalize(base); FROM_FILE = fromFile;
-  var d = null; try{ d = JSON.parse(ls('hub_draft') || 'null'); }catch(e){}
-  CFG = d ? normalize(d) : clone(BASE);
-  if(!dirty()) ls('hub_draft', null);   // bản sửa đã được lưu lên GitHub → xoá nháp
-  render();
-}
+try{ localStorage.removeItem('hub_draft'); }catch(e){}
 fetch('links.json?v=' + Date.now(), {cache:'no-store'})
   .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-  .then(function(j){ start(j, true); })
-  .catch(function(){ start(DEFAULT, false); });
+  .then(function(j){ CFG = normalize(j); FROM_FILE = true; render(); })
+  .catch(function(){ CFG = normalize(DEFAULT); FROM_FILE = false; render(); });
 </script>
 </body>
 </html>
