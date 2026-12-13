@@ -1,3 +1,21 @@
 {
-  "rutlink" : "https://dev.tuongdang381.workers.dev/"
+  "title": "Công cụ của tôi",
+  "subtitle": "Các trang tự làm, bấm là mở",
+  "groups": [
+    {
+      "name": "Công cụ",
+      "items": [
+        { "name": "back2me", "url": "/back2me/", "icon": "💸", "desc": "Chia tiền nhóm, xuất ảnh có QR gửi Zalo" },
+        { "name": "PDF / Ảnh → Word", "url": "/pdf2word/", "icon": "📄", "desc": "Chuyển PDF, ảnh sang Word chuẩn tiếng Việt" }
+      ]
+    },
+    {
+      "name": "Link hay dùng",
+      "items": [
+        { "name": "Google Drive", "url": "https://drive.google.com", "icon": "auto", "desc": "" },
+        { "name": "Google AI Studio", "url": "https://aistudio.google.com", "icon": "auto", "desc": "Lấy Gemini API key" },
+        { "name": "GitHub", "url": "https://github.com", "icon": "auto", "desc": "Quản lý các repo" }
+      ]
+    }
+  ]
 }
