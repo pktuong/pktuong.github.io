@@ -14,7 +14,7 @@
       "items": [
         { "name": "Google Drive", "url": "https://drive.google.com", "icon": "auto", "desc": "" },
         { "name": "Google AI Studio", "url": "https://aistudio.google.com", "icon": "auto", "desc": "Lấy Gemini API key" },
-        { "name": "TuTienTrongGioLam", "url": "https://drive.google.com/file/d/1zBa5teVvZRfjJ1M_ZdAvzg0EPd_RFwVG/view?usp=sharing", "icon": "auto", "desc": "Đọc sách khi bận" },
+        { "name": "Ẩn Thư Cụ", "url": "https://drive.google.com/file/d/1zBa5teVvZRfjJ1M_ZdAvzg0EPd_RFwVG/view?usp=sharing", "icon": "auto", "desc": "BrowserExtension-Đọc sách khi bận" },
         { "name": "GitHub", "url": "https://github.com", "icon": "auto", "desc": "Quản lý các repo" }
       ]
     }
